@@ -2,6 +2,40 @@
 
 A hybrid Evolutionary Computation (EC) and Reinforcement Learning (RL) framework designed to control and mitigate housing price volatility. Rather than attempting to forecast prices, this project formulates housing market regulation as a continuous control problem. An RL agent indirectly influences price dynamics within a stochastic environment through macroeconomic levers: credit conditions, supply incentives, and market frictions.
 
+## 📄 Paper
+
+**Evolutionary Reinforcement Learning for Housing Price Volatility Control**
+— single-author paper
+· [`HousingPriceVolatilityControl.pdf`](HousingPriceVolatilityControl.pdf)
+
+Housing markets are usually studied as a forecasting problem. This paper treats
+regulation as stochastic control instead: a regulator never sets prices
+directly, it pulls indirect levers — credit conditions, supply incentives,
+transaction frictions — under delayed and noisy feedback. Supply responds only
+after a construction lag, demand is trend-following, and stochastic price
+shocks make trivial volatility collapse impossible. The objective is average
+rolling price volatility over an episode.
+
+The method is hybrid: PPO learns the policy, while an evolutionary outer loop
+searches over what PPO is *given* — learning rate, entropy coefficient, clip
+range, reward weights, and the bounds on how hard the agent may intervene.
+Gradient learning handles local improvement; evolutionary search handles the
+non-convex, stochastic outer landscape.
+
+**Findings.** Learned policies reduce rolling volatility without direct price
+control, without collapsing return variability, and without introducing
+directional price bias — they affect second-order statistics only. Policies
+behave as damped feedback controllers rather than reactive ones, and they
+*specialize*: some configurations rely almost entirely on credit adjustments
+and barely touch frictions, others do the reverse. Volatility reduction trades
+off systematically against supply–demand imbalance, and different policy
+families sit at different points on that trade-off.
+
+Training and evaluation use disjoint environment seeds. Train-versus-eval
+volatility clusters near the identity line across all scenarios, and no
+scenario degrades catastrophically under unseen stochastic realizations —
+the reported behaviour is generalization, not a fit to one simulated history.
+
 ## About The Project
 
 This repository provides a controlled simulation environment that captures essential demand-supply imbalances and delayed policy effects in housing markets. By jointly optimizing policy parameters using policy gradient methods (PPO) and evolutionary search, the framework discovers robust policy configurations capable of minimizing rolling price volatility without relying on direct price-setting interventions.
